@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql-svc
+  namespace: gl-leo
+  labels:
+    app: mysql
+spec:
+  type: ClusterIP  # Service interne uniquement (pas d'accès externe)
+  ports:
+  - port: 3306
+    targetPort: 3306
+    protocol: TCP
+    name: mysql
+  selector:
+    app: mysql  # Redirige le trafic vers les pods avec ce label

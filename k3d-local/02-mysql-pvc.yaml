@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mysql-pvc
+  namespace: gl-leo
+spec:
+  accessModes:
+    - ReadWriteOnce  # Un seul pod peut lire/écrire à la fois
+  storageClassName: local-path  # StorageClass par défaut de K3d
+  resources:
+    requests:
+      storage: 5Gi  # Demande de 5Go de stockage

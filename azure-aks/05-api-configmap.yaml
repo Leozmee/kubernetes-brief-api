@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-config
+  namespace: gl-leo
+data:
+  # Configuration de la base de données
+  MYSQL_HOST: "mysql-svc"  # Nom du service MySQL
+  MYSQL_PORT: "3306"
+
+  # Préfixe de route pour l'Ingress
+  ROOT_PATH: "/gl-leo"  # Important pour FastAPI avec Ingress
+
+  # Configuration de l'application
+  APP_NAME: "Brief API"
+  ENVIRONMENT: "production"
